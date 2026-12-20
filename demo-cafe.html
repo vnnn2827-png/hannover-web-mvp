@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Café Lindenblüte Hannover — MUSTER-WEBSITE (DEMO)</title>
+  <meta name="description" content="Muster-Website (Demo) für ein lokales Café, Bistro oder eine Bäckerei in Hannover. Erstellt von Hannover Web &amp; Design Studio." />
+  <style>
+    :root {
+      --bg: #faf6f0;
+      --surface: #ffffff;
+      --ink: #2a1f18;
+      --muted: #6b5b4f;
+      --border: #e9dfd3;
+      --espresso: #2c1e16;
+      --caramel: #b45309;
+      --caramel-dark: #92400e;
+      --cream-soft: #f3eadf;
+      --sage: #3f6212;
+      --sage-soft: #ecfccb;
+      --radius: 18px;
+      --shadow: 0 12px 32px rgba(42, 31, 24, 0.07);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+    /* Demo Notice Bar */
+    .demo-bar {
+      background: #1d4ed8;
+      color: #ffffff;
+      font-size: 0.86rem;
+      padding: 9px 16px;
+      text-align: center;
+    }
+    .demo-bar a { text-decoration: underline; font-weight: 600; margin-left: 10px; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 246, 240, 0.93);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 15px 0;
+    }
+    .brand {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: -0.01em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      font-size: 0.92rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.93rem;
+      transition: transform 0.15s ease, background 0.15s ease;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--caramel); color: #ffffff; }
+    .btn-primary:hover { background: var(--caramel-dark); }
+    .btn-soft { background: var(--cream-soft); color: var(--ink); border-color: var(--border); }
+    .btn-soft:hover { background: #eadbc8; }
+
+    /* Hero */
+    .hero { padding: 56px 0 48px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .open-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--sage-soft);
+      color: var(--sage);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.14;
+      margin-bottom: 16px;
+      color: var(--espresso);
+    }
+    .hero p.lead {
+      color: var(--muted);
+      font-size: 1.04rem;
+      margin-bottom: 24px;
+      max-width: 540px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .vibe-card {
+      background: linear-gradient(155deg, #3b261b 0%, #5c3a28 55%, #7c4d33 100%);
+      color: #fdf8f3;
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: 0 18px 40px rgba(44, 30, 22, 0.22);
+    }
+    .vibe-card .eyebrow {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #f6d5b0;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .vibe-card h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.55rem;
+      margin-bottom: 12px;
+    }
+    .vibe-card p { color: #f1e4d6; font-size: 0.94rem; margin-bottom: 18px; }
+    .hours-mini {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 0.9rem;
+      display: grid;
+      gap: 6px;
+    }
+    .hours-mini div { display: flex; justify-content: space-between; }
+
+    /* Sections */
+    section { padding: 52px 0; }
+    .section-head { margin-bottom: 28px; }
+    .section-head h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.55rem, 2.6vw, 2.15rem);
+      color: var(--espresso);
+      margin-bottom: 6px;
+    }
+    .section-head p { color: var(--muted); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+    .menu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .menu-card h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.2rem;
+      margin-bottom: 14px;
+      color: var(--espresso);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .menu-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .menu-item strong { display: block; font-size: 0.96rem; }
+    .menu-item span { font-size: 0.85rem; color: var(--muted); }
+    .price { font-weight: 800; color: var(--caramel-dark); white-space: nowrap; }
+
+    .story-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+      box-shadow: var(--shadow);
+    }
+    .story-box h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.7rem;
+      margin-bottom: 10px;
+    }
+    .story-box p { color: var(--muted); margin-bottom: 12px; }
+    .highlights { display: grid; gap: 10px; }
+    .highlight-pill {
+      background: var(--cream-soft);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .visit-card {
+      background: var(--espresso);
+      color: #fdf8f3;
+      border-radius: 22px;
+      padding: 34px 30px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .visit-card h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.75rem;
+      margin-bottom: 8px;
+    }
+    .visit-card p { color: #e5d5c5; margin-bottom: 16px; }
+    .visit-meta { display: grid; gap: 8px; font-size: 0.94rem; color: #f6eadf; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+    @media (max-width: 840px) {
+      .hero-grid, .grid-2, .grid-3, .story-box, .visit-card { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    <strong>MUSTER-WEBSITE (DEMO)</strong> — Beispiel für Café, Bäckerei &amp; Bistro in Hannover ·
+    <a href="index.html">← Zurück zu Hannover Web &amp; Design Studio</a>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">Café Lindenblüte</a>
+      <nav class="nav-links" aria-label="Navigation">
+        <a href="#karte">Speisekarte</a>
+        <a href="#story">Über uns</a>
+        <a href="#besuch">Öffnungszeiten &amp; Anfahrt</a>
+      </nav>
+      <a class="btn btn-primary" href="#besuch">Tisch &amp; Anfahrt</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="open-pill">● Heute geöffnet · Di–So ab 08:30 Uhr</span>
+          <h1>Frischer Kaffee, hausgemachter Kuchen &amp; entspanntes Frühstück in Hannover.</h1>
+          <p class="lead">
+            Morgens ofenwarme Franzbrötchen und Siebträger-Espresso, nachmittags hausgebackene Torten auf der sonnigen Terrasse — mitten im Viertel.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#karte">Unsere Karte entdecken</a>
+            <a class="btn btn-soft" href="#besuch">Öffnungszeiten &amp; Standort</a>
+          </div>
+        </div>
+
+        <aside class="vibe-card" aria-label="Tages-Highlight">
+          <div class="eyebrow">Tages-Empfehlung · Muster</div>
+          <h2>Sonntags-Frühstück für Zwei</h2>
+          <p>Frische Sauerteigbrötchen, regionale Käseauswahl, hausgemachte Marmelade, 2× frisch gepresster O-Saft &amp; Cappuccino nach Wahl.</p>
+          <div class="hours-mini">
+            <div><span>Di – Fr</span><strong>08:30 – 18:00 Uhr</strong></div>
+            <div><span>Sa – So</span><strong>09:00 – 18:00 Uhr</strong></div>
+            <div><span>Montag</span><strong>Ruhetag</strong></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="karte">
+      <div class="container">
+        <div class="section-head">
+          <h2>Aus unserer Karte</h2>
+          <p>Alles frisch zubereitet — auch zum Mitnehmen oder auf Wunsch vegan &amp; laktosefrei.</p>
+        </div>
+        <div class="grid-2">
+          <div class="menu-card">
+            <h3>Frühstück &amp; Bistro</h3>
+            <div class="menu-item">
+              <div><strong>Hannover-Frühstück</strong><span>Sauerteigbrötchen, Landbutter, Bergkäse, Fruchtaufstrich, Ei</span></div>
+              <div class="price">9,90 €</div>
+            </div>
+            <div class="menu-item">
+              <div><strong>Avocado-Sauerteigstulle</strong><span>Mit pochiertem Ei, Kresse, gerösteten Kernen &amp; Zitronenöl</span></div>
+              <div class="price">8,50 €</div>
+            </div>
+            <div class="menu-item">
+              <div><strong>Hausgemachte Quiche des Tages</strong><span>Mit kleinem buntem Marktsalat (auch vegetarisch)</span></div>
+              <div class="price">7,80 €</div>
+            </div>
+            <div class="menu-item">
+              <div><strong>Ofenwarmes Zimt-Franzbrötchen</strong><span>Jeden Morgen frisch aus dem Ofen</span></div>
+              <div class="price">3,20 €</div>
+            </div>
+          </div>
+
+          <div class="menu-card">
+            <h3>Kaffee &amp; Hausgemachte Kuchen</h3>
+            <div class="menu-item">
+              <div><strong>Cappuccino / Flat White</strong><span>Aus regionaler Hannoverscher Rösterei (Hafermilch ohne Aufpreis)</span></div>
+              <div class="price">3,90 €</div>
+            </div>
+            <div class="menu-item">
+              <div><strong>Iced Matcha Latte</strong><span>Zeremonial-Matcha auf Eis mit cremigem Haferdrink</span></div>
+              <div class="price">4,80 €</div>
+            </div>
+            <div class="menu-item">
+              <div><strong>Käsekuchen nach Hausrezept</strong><span>Cremig gebacken mit Vanille &amp; saisonalem Fruchtspiegel</span></div>
+              <div class="price">4,40 €</div>
+            </div>
+            <div class="menu-item">
+              <div><strong>Apfel-Streuselkuchen</strong><span>Noch leicht warm, auf Wunsch mit frischer Sahne</span></div>
+              <div class="price">4,20 €</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="story">
+      <div class="container">
+        <div class="story-box">
+          <div>
+            <h2>Gemütlich wie im Wohnzimmer — direkt um die Ecke</h2>
+            <p>Bei uns dreht sich alles um gutes Handwerk: Bohnen aus einer kleinen Rösterei, Mehl aus der Region und Kuchen, die jeden Morgen frisch gebacken werden.</p>
+            <p>Ob schneller Espresso am Morgen, Laptop-Pause mit WLAN oder gemütlicher Sonntagskaffee mit Familie und Freunden — wir freuen uns auf Sie.</p>
+          </div>
+          <div class="highlights">
+            <div class="highlight-pill">☕ Bohnen aus regionaler Rösterei</div>
+            <div class="highlight-pill">🍰 Täglich frisch gebackene Kuchen</div>
+            <div class="highlight-pill">🌿 Vegane &amp; Hafer-Optionen immer da</div>
+            <div class="highlight-pill">☀️ Sonnige Plätze draußen</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="besuch">
+      <div class="container">
+        <div class="visit-card">
+          <div>
+            <h2>Kommen Sie vorbei</h2>
+            <p>Musterstraße 14, 30449 Hannover (fiktive Demo-Adresse). Perfekt erreichbar zu Fuß, mit dem Rad oder der Stadtbahn.</p>
+            <div class="visit-meta">
+              <div><strong>Telefon (Demo):</strong> 0511 000 00 00</div>
+              <div><strong>Öffnungszeiten:</strong> Di–Fr 08:30–18:00 · Sa–So 09:00–18:00</div>
+              <div><strong>Hinweis:</strong> Reservierungen ab 4 Personen gern telefonisch.</div>
+            </div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <a class="btn btn-primary" href="mailto:jesothielo@gmail.com?subject=Muster-Entwurf%20f%C3%BCr%20mein%20Caf%C3%A9%20%2F%20Restaurant">Ähnliche Website für Ihr Lokal anfragen</a>
+            <a class="btn btn-soft" href="index.html">← Zurück zu Hannover Web &amp; Design Studio</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>MUSTER-WEBSITE (DEMO)</strong> · Café Lindenblüte Hannover (fiktiver Beispielbetrieb)</div>
+      <div>Design &amp; Umsetzung: <a href="index.html" style="text-decoration:underline;">Hannover Web &amp; Design Studio</a></div>
+    </div>
+  </footer>
+</body>
+</html>
