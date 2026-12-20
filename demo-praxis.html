@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Praxis am Maschsee — Physiotherapie &amp; Gesundheit | MUSTER-WEBSITE (DEMO)</title>
+  <meta name="description" content="Muster-Website (Demo) für eine lokale Praxis für Physiotherapie, Gesundheit oder Kosmetik in Hannover. Erstellt von Hannover Web &amp; Design Studio." />
+  <style>
+    :root {
+      --bg: #f6faf8;
+      --surface: #ffffff;
+      --ink: #102a24;
+      --muted: #4b635c;
+      --border: #d9e7e2;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-soft: #e6f5f2;
+      --warm-soft: #fef6e7;
+      --warm-ink: #92400e;
+      --radius: 16px;
+      --shadow: 0 10px 28px rgba(16, 42, 36, 0.07);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: 100%; max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+
+    .demo-bar {
+      background: #1d4ed8;
+      color: #ffffff;
+      font-size: 0.86rem;
+      padding: 9px 16px;
+      text-align: center;
+    }
+    .demo-bar strong { letter-spacing: 0.03em; }
+    .demo-bar a { text-decoration: underline; font-weight: 600; margin-left: 10px; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.94rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--primary); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, background 0.15s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--primary); color: #ffffff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline { background: var(--surface); border-color: var(--border); color: var(--ink); }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+
+    .hero {
+      padding: 58px 0 44px;
+      background: linear-gradient(180deg, #eaf6f3 0%, var(--bg) 100%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(2rem, 4vw, 2.9rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 24px;
+      max-width: 540px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .trust-row span strong { color: var(--ink); }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+    .info-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 14px;
+    }
+    .slot-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .slot-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background: var(--bg);
+      border-radius: 10px;
+      font-size: 0.92rem;
+    }
+    .pill-kasse {
+      display: inline-block;
+      background: var(--warm-soft);
+      color: var(--warm-ink);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+
+    section { padding: 54px 0; }
+    .section-head {
+      max-width: 640px;
+      margin-bottom: 28px;
+    }
+    .section-head h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .section-head p { color: var(--muted); }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: var(--primary-soft);
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      margin-bottom: 14px;
+    }
+    .card h3 { font-size: 1.08rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.94rem; }
+    .card-meta {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .team-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: center;
+      box-shadow: var(--shadow);
+    }
+    .check-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .check-list li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 0.95rem;
+    }
+    .check-list li::before {
+      content: "✓";
+      color: var(--primary);
+      font-weight: 800;
+    }
+    .quote-card {
+      background: var(--primary-soft);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .quote-card p {
+      font-size: 0.96rem;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+    .quote-card .author {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .cta-strip {
+      background: var(--primary);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 36px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .cta-strip h2 { font-size: 1.6rem; margin-bottom: 6px; }
+    .cta-strip p { color: rgba(255, 255, 255, 0.88); max-width: 560px; }
+    .btn-white { background: #ffffff; color: var(--primary-dark); }
+    .btn-white:hover { background: #f0fdfa; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 42px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid, .grid-3, .grid-2, .team-box { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hero { padding: 38px 0 30px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    <strong>MUSTER-WEBSITE (DEMO)</strong> — Beispiel-Auftritt für Physiotherapie, Heilpraktiker, Podologie &amp; Gesundheitspraxen in Hannover.
+    <a href="index.html">← Zurück zur Angebotsseite</a>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <span class="brand-mark">✚</span>
+        <span>Praxis am Maschsee <small style="font-weight:500;color:var(--muted);">(Demo)</small></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#behandlungen">Behandlungen</a>
+        <a href="#team">Über uns</a>
+        <a href="#zeiten">Öffnungszeiten</a>
+        <a href="#kontakt">Anfahrt</a>
+      </nav>
+      <a class="btn btn-primary" href="#kontakt">Termin anfragen</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">🌿 Alle Kassen &amp; Privat · Hannover-Südstadt</span>
+          <h1>Gezielte Physiotherapie &amp; sanfte Behandlung — persönlich für Sie da.</h1>
+          <p>Ob Rückenschmerzen, Sportverletzung oder medizinische Fußpflege: In unserer ruhigen Praxis in Hannover nehmen wir uns Zeit für eine gründliche Befundung und nachhaltige Besserung.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="tel:+495110000000">📞 0511 000 0000 (Muster)</a>
+            <a class="btn btn-outline" href="#behandlungen">Alle Behandlungen ansehen</a>
+          </div>
+          <div class="trust-row">
+            <span><strong>4,9 ★</strong> Patientenzufriedenheit (Demo)</span>
+            <span><strong>Barrierefrei</strong> im Erdgeschoss</span>
+            <span><strong>Termine</strong> meist binnen 48 Std.</span>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <span class="pill-kasse">MUSTER-INFOBOX · SCHNELLÜBERSICHT</span>
+          <h3>Praxiszeiten &amp; Direktkontakt</h3>
+          <ul class="slot-list">
+            <li><span>Montag – Donnerstag</span><strong>08:00 – 19:00 Uhr</strong></li>
+            <li><span>Freitag</span><strong>08:00 – 15:00 Uhr</strong></li>
+            <li><span>Hausbesuche</span><strong>Nach Vereinbarung</strong></li>
+            <li><span>Standort</span><strong>Südstadt, 30173 Hannover</strong></li>
+          </ul>
+          <a class="btn btn-primary" style="width:100%;" href="#kontakt">Unverbindlich Termin anfragen →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="behandlungen">
+      <div class="container">
+        <div class="section-head">
+          <h2>Unsere Schwerpunkte</h2>
+          <p>Klar gegliedert, damit Patientinnen und Patienten am Handy sofort sehen, ob die passende Therapie dabei ist.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-icon">🦴</div>
+            <h3>Krankengymnastik &amp; Manuelle Therapie</h3>
+            <p>Gezielte Mobilisation bei Rücken-, Nacken- und Gelenkbeschwerden — individuell abgestimmt auf Ihren Alltag.</p>
+            <div class="card-meta">Kassenrezept &amp; Selbstzahler</div>
+          </div>
+          <div class="card">
+            <div class="card-icon">🤲</div>
+            <h3>Lymphdrainage &amp; Massage</h3>
+            <p>Entstauende Manuelle Lymphdrainage nach OPs sowie klassische medizinische Massagen und Wärmetherapie.</p>
+            <div class="card-meta">20 / 30 / 45 Min.</div>
+          </div>
+          <div class="card">
+            <div class="card-icon">🦶</div>
+            <h3>Prävention &amp; Podologie / Wellness</h3>
+            <p>Fachgerechte Fußbehandlung, Triggerpunkt-Therapie und individuelle Übungspläne für schmerzfreie Bewegung.</p>
+            <div class="card-meta">Auch als Gutschein möglich</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="team">
+      <div class="container">
+        <div class="team-box">
+          <div>
+            <span class="badge">Vertrauen &amp; Erfahrung</span>
+            <h2 style="font-size:1.75rem;margin-bottom:10px;">Ein festes Team — keine wechselnden Gesichter</h2>
+            <p style="color:var(--muted);">Patienten schätzen Verlässlichkeit. Auf Ihrer echten Website zeigen wir hier kurz Ihre Qualifikationen, ein freundliches Praxisfoto und echte Bewertungen.</p>
+            <ul class="check-list">
+              <li>Staatlich geprüfte Therapeutinnen &amp; Therapeuten mit Zusatzqualifikationen</li>
+              <li>Ruhige Einzelkabinen und kostenfreie Parkplätze direkt vor der Tür</li>
+              <li>Unkomplizierte Terminabsprache per Telefon oder Rückruf-Wunsch</li>
+            </ul>
+          </div>
+          <div class="quote-card">
+            <p>„Endlich eine Praxis-Website, auf der ich am Handy sofort Öffnungszeiten, Anfahrt und Telefonnummer finde — ohne endlos zu suchen.“</p>
+            <div class="author">— Beispiel-Rückmeldung für lokale Praxen in Hannover (Mustertext)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="zeiten">
+      <div class="container">
+        <div class="grid-2">
+          <div class="card" id="kontakt">
+            <h3>Standort &amp; Anfahrt (Muster)</h3>
+            <p style="margin-bottom:14px;">Beispielstraße 14, 30173 Hannover-Südstadt · Stadtbahn-Haltestelle 3 Gehminuten entfernt · ebenerdiger Eingang.</p>
+            <p style="margin-bottom:16px;"><strong>Telefon:</strong> 0511 000 0000 (Muster)<br /><strong>E-Mail:</strong> praxis-demo@beispiel-hannover.de</p>
+            <a class="btn btn-outline" href="mailto:jesothielo@gmail.com?subject=Interesse%20an%20Praxis-Website%20wie%20Demo">So eine Website für meine Praxis anfragen</a>
+          </div>
+          <div class="card">
+            <h3>Was zum ersten Termin mitbringen?</h3>
+            <ul class="check-list">
+              <li>Aktuelle Heilmittelverordnung (Rezept) Ihres Arztes</li>
+              <li>Krankenkassenkarte sowie ggf. vorhandene Befunde</li>
+              <li>Ein großes Handtuch und bequeme Kleidung</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top:10px;">
+      <div class="container">
+        <div class="cta-strip">
+          <div>
+            <h2>Möchten Sie genau so eine moderne Seite für Ihre Praxis?</h2>
+            <p>Wir bauen Ihnen binnen 48 Stunden einen kostenlosen Erst-Entwurf mit Ihren echten Infos — komplett ohne Agentur-Abo.</p>
+          </div>
+          <a class="btn btn-white" href="index.html">Angebote &amp; Pakete ansehen →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>MUSTER-WEBSITE (DEMO)</strong> — Praxis am Maschsee ist ein fiktives Beispiel von Hannover Web &amp; Design Studio.</div>
+      <div><a href="index.html" style="text-decoration:underline;">Zurück zu Hannover Web &amp; Design Studio</a></div>
+    </div>
+  </footer>
+</body>
+</html>
