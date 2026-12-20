@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kamm &amp; Klinge Hannover — Muster-Website (Demo)</title>
+  <meta name="description" content="Muster-Website (Demo) für einen modernen Barbershop &amp; Friseursalon in Hannover-Kirchrode." />
+  <style>
+    :root {
+      --bg: #141311;
+      --bg-soft: #1d1b18;
+      --cream: #f7f4ee;
+      --ink: #171614;
+      --muted-light: #bfb8ac;
+      --muted-dark: #5c574f;
+      --gold: #c89b3c;
+      --gold-light: #e5c476;
+      --line-dark: rgba(255, 255, 255, 0.11);
+      --line-light: #e5dfd3;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+    /* Demo Notice Bar */
+    .demo-bar {
+      background: #1d4ed8;
+      color: #fff;
+      font-size: 0.85rem;
+      padding: 10px 16px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+    }
+    .demo-bar a {
+      text-decoration: underline;
+      font-weight: 700;
+      margin-left: 10px;
+    }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(circle at top right, #2b261d 0%, var(--bg) 62%);
+      color: var(--cream);
+      padding: 28px 0 72px;
+    }
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 42px;
+      border-bottom: 1px solid var(--line-dark);
+      margin-bottom: 48px;
+      gap: 16px;
+    }
+    .logo {
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 1rem;
+    }
+    .logo span { color: var(--gold-light); }
+    .nav-items {
+      display: flex;
+      gap: 22px;
+      font-size: 0.92rem;
+      color: var(--muted-light);
+    }
+    .nav-items a:hover { color: #fff; }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .eyebrow {
+      color: var(--gold-light);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: block;
+    }
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.8vw, 3.4rem);
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      margin-bottom: 18px;
+    }
+    .hero p {
+      color: var(--muted-light);
+      font-size: 1.05rem;
+      max-width: 520px;
+      margin-bottom: 28px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .btn-gold {
+      background: var(--gold);
+      color: #141311;
+    }
+    .btn-gold:hover { background: var(--gold-light); }
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #fff;
+    }
+    .btn-outline:hover { border-color: var(--gold-light); }
+
+    .info-card {
+      background: var(--bg-soft);
+      border: 1px solid var(--line-dark);
+      border-radius: 20px;
+      padding: 26px;
+    }
+    .info-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+      color: var(--gold-light);
+    }
+    .hours-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 0.94rem;
+      margin-bottom: 18px;
+    }
+    .hours-list li {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dashed var(--line-dark);
+      padding-bottom: 8px;
+    }
+    .rating-pill {
+      display: inline-block;
+      background: rgba(200, 155, 60, 0.16);
+      color: var(--gold-light);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    /* Sections */
+    section { padding: 64px 0; }
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .section-sub {
+      color: var(--muted-dark);
+      margin-bottom: 32px;
+    }
+
+    /* Price List */
+    .price-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .price-item {
+      background: #fff;
+      border: 1px solid var(--line-light);
+      border-radius: 14px;
+      padding: 20px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .price-item h3 { font-size: 1.05rem; margin-bottom: 4px; }
+    .price-item p { font-size: 0.9rem; color: var(--muted-dark); }
+    .price-amount {
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    /* Highlights */
+    .highlights {
+      background: #fff;
+      border-top: 1px solid var(--line-light);
+      border-bottom: 1px solid var(--line-light);
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .quote-card {
+      background: var(--cream);
+      border: 1px solid var(--line-light);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .stars { color: var(--gold); font-size: 1rem; margin-bottom: 8px; }
+    .quote-card p { font-size: 0.94rem; color: var(--muted-dark); margin-bottom: 10px; }
+    .quote-card strong { font-size: 0.88rem; }
+
+    /* Location */
+    .location-box {
+      background: var(--bg);
+      color: var(--cream);
+      border-radius: 22px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .location-box p { color: var(--muted-light); margin: 10px 0 20px; }
+
+    footer {
+      text-align: center;
+      padding: 30px 20px 44px;
+      font-size: 0.86rem;
+      color: var(--muted-dark);
+    }
+
+    @media (max-width: 820px) {
+      .hero-grid, .price-grid, .grid-3, .location-box { grid-template-columns: 1fr; }
+      .nav-items { display: none; }
+      section { padding: 44px 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    <strong>MUSTER-WEBSITE (DEMO):</strong> So könnte Ihr moderner Online-Auftritt aussehen.
+    <a href="index.html">← Zurück zum Angebot</a>
+  </div>
+
+  <header class="hero">
+    <div class="container">
+      <div class="top-nav">
+        <div class="logo">KAMM <span>&amp;</span> KLINGE</div>
+        <nav class="nav-items" aria-label="Demo Navigation">
+          <a href="#leistungen">Preise</a>
+          <a href="#bewertungen">Stimmen</a>
+          <a href="#kontakt">Anfahrt</a>
+        </nav>
+        <a class="btn btn-gold" href="#kontakt">Termin anfragen</a>
+      </div>
+
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">Muster-Salon · Hannover-Kirchrode</span>
+          <h1>Präziser Schnitt. Entspannte Atmosphäre.</h1>
+          <p>Klassische Herrenhaarschnitte, saubere Übergänge und Bartpflege mit heißem Handtuch — mitten in Hannover-Kirchrode, mit oder ohne Termin.</p>
+          <div class="actions">
+            <a class="btn btn-gold" href="#kontakt">Jetzt Termin sichern</a>
+            <a class="btn btn-outline" href="#leistungen">Preisliste ansehen</a>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h3>Öffnungszeiten (Muster)</h3>
+          <ul class="hours-list">
+            <li><span>Dienstag – Freitag</span><strong>09:00 – 19:00</strong></li>
+            <li><span>Samstag</span><strong>09:00 – 16:00</strong></li>
+            <li><span>Sonntag &amp; Montag</span><strong>Geschlossen</strong></li>
+          </ul>
+          <span class="rating-pill">★ Beispiel-Design · Mobiloptimiert</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="leistungen">
+      <div class="container">
+        <h2 class="section-title">Leistungen &amp; Preise</h2>
+        <p class="section-sub">Klare Preise ohne Überraschungen — direkt am Handy lesbar.</p>
+
+        <div class="price-grid">
+          <div class="price-item">
+            <div>
+              <h3>Herrenhaarschnitt &amp; Styling</h3>
+              <p>Beratung, Schnitt, Nacken ausrasieren &amp; Finish</p>
+            </div>
+            <div class="price-amount">26 €</div>
+          </div>
+          <div class="price-item">
+            <div>
+              <h3>Bartpflege &amp; Konturen</h3>
+              <p>Formen, Rasur mit Klinge &amp; Pflegeöl</p>
+            </div>
+            <div class="price-amount">18 €</div>
+          </div>
+          <div class="price-item">
+            <div>
+              <h3>Komplett-Paket (Haar &amp; Bart)</h3>
+              <p>Haarschnitt, Bartpflege &amp; warmes Handtuch</p>
+            </div>
+            <div class="price-amount">40 €</div>
+          </div>
+          <div class="price-item">
+            <div>
+              <h3>Maschinenschnitt</h3>
+              <p>Einheitliche Länge inkl. sauberer Konturen</p>
+            </div>
+            <div class="price-amount">19 €</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="highlights" id="bewertungen">
+      <div class="container">
+        <h2 class="section-title">Was Kunden schätzen (Beispiel-Bereich)</h2>
+        <p class="section-sub">Hier können echte Google-Bewertungen Ihres Betriebs prominent eingebunden werden.</p>
+        <div class="grid-3">
+          <div class="quote-card">
+            <div class="stars">★★★★★</div>
+            <p>„Super sauberer Übergang, kaum Wartezeit und entspannte Stimmung. Komme seit Monaten gern hierher.“</p>
+            <strong>— Muster-Bewertung</strong>
+          </div>
+          <div class="quote-card">
+            <div class="stars">★★★★★</div>
+            <p>„Endlich sieht man auf dem Handy sofort die Preise und Öffnungszeiten. Termin per Anruf hat sofort geklappt.“</p>
+            <strong>— Muster-Bewertung</strong>
+          </div>
+          <div class="quote-card">
+            <div class="stars">★★★★★</div>
+            <p>„Sehr freundliches Team, faire Preise und direkt um die Ecke in Kirchrode.“</p>
+            <strong>— Muster-Bewertung</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontakt">
+      <div class="container">
+        <div class="location-box">
+          <div>
+            <span class="eyebrow">Standort &amp; Kontakt (Muster)</span>
+            <h2 class="section-title" style="color:#fff;">Mitten in Hannover-Kirchrode</h2>
+            <p>Musterstraße 12, 30559 Hannover · Parkplätze direkt vor der Tür &amp; Stadtbahn in 2 Gehminuten.</p>
+            <div class="actions">
+              <a class="btn btn-gold" href="mailto:jesothielo@gmail.com?subject=Interesse%20an%20einer%20Website%20wie%20die%20Demo">So eine Website anfragen</a>
+              <a class="btn btn-outline" href="index.html">Zurück zu den Paketen</a>
+            </div>
+          </div>
+          <div class="info-card">
+            <h3>Was Ihr Kunde hier sieht</h3>
+            <ul class="hours-list">
+              <li><span>Klick-zu-Anruf</span><strong>1 Tipp am Handy</strong></li>
+              <li><span>Google Maps Route</span><strong>Direkt verlinkt</strong></li>
+              <li><span>WhatsApp / Online-Buchung</span><strong>Optional integriert</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Dies ist eine <strong>Muster-Website (Demo)</strong> von <strong>Hannover Web &amp; Design Studio</strong> (Jesper Thiel). Alle Angaben auf dieser Demo-Seite sind fiktive Platzhalter. · <a href="index.html" style="text-decoration:underline;">Zur Hauptseite</a>
+  </footer>
+</body>
+</html>
